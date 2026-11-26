@@ -1,10 +1,10 @@
 // Fallback: a pessoa manda o comprovante (print/PDF) quando o watcher automático
-// (gmail-payment-watcher.ts) não conseguiu casar o pagamento sozinho — parser não
+// (gmail-payment-watcher.ts) nêo conseguiu casar o pagamento sozinho — parser nêo
 // bateu, delay do polling, valor arredondado diferente no app dela, etc.
 //
-// REGRA DE OURO: o comprovante em si NÃO é prova — é só texto/imagem que se edita.
+// REGRA DE OURO: o comprovante em si NêO é prova — é só texto/imagem que se edita.
 // Ele só vale alguma coisa quando cruzado contra o que você JÁ recebeu de fato
-// (os emails que o watcher já capturou, mas que ficaram "em aberto" por não
+// (os emails que o watcher já capturou, mas que ficaram "em aberto" por nêo
 // terem casado com nenhuma cobrança ainda). Nunca libere acesso só porque o OCR
 // leu "PIX de R$ 42,07" na imagem — libere porque ESSE valor/endToEndId também
 // aparece nos pagamentos que realmente entraram na conta.
@@ -18,31 +18,31 @@ export type DadosExtraidos = {
 
 export type RecebidoEmAberto = {
   // Pagamento que o watcher JÁ confirmou ter caído na conta (via email do Nubank),
-  // mas que ainda não foi vinculado a nenhuma cobrança/pedido específico.
+  // mas que ainda nêo foi vinculado a nenhuma cobrança/pedido específico.
   id: string;
   valor: number;
   dataHora: string;
-  endToEndId: string | null; // o email de notificação do Nubank às vezes traz isso, às vezes não
+  endToEndId: string | null; // o email de notificaçêo do Nubank às vezes traz isso, às vezes nêo
   emailMessageId: string; // rastreabilidade até o email original
 };
 
 /**
- * Extrai os dados do comprovante via OCR/visão computacional. Troque o corpo
- * pela sua implementação real — as opções mais comuns:
+ * Extrai os dados do comprovante via OCR/visêo computacional. Troque o corpo
+ * pela sua implementaçêo real — as opções mais comuns:
  *   - Tesseract.js (OCR puro, roda local, mais barato, menos robusto com fotos tortas)
  *   - Google Cloud Vision / AWS Textract (OCR gerenciado, melhor com foto de celular)
- *   - Modelo de visão de um LLM (Claude/GPT-4V/Gemini) com um prompt estruturado
+ *   - Modelo de visêo de um LLM (Claude/GPT-4V/Gemini) com um prompt estruturado
  *     pedindo JSON — mais robusto pra formatos variados de comprovante (Nubank,
  *     outros bancos), mas com custo por chamada e é quem este projeto usa hoje.
  */
 export async function extrairDadosDoComprovante(imagem: Buffer): Promise<DadosExtraidos> {
-  // Exemplo usando um modelo de visão via API (pseudo-código — troque pelo seu provider):
+  // Exemplo usando um modelo de visêo via API (pseudo-código — troque pelo seu provider):
   //
   // const resposta = await visionClient.extrairJson(imagem, {
   //   prompt: `Leia este comprovante de PIX e devolva APENAS um JSON com os campos:
   //     valor (número, em reais), dataHora (ISO 8601), endToEndId (o código que
-  //     começa com "E", também chamado "Id da transação"), nomePagador (string).
-  //     Se algum campo não estiver legível, use null.`,
+  //     começa com "E", também chamado "Id da transaçêo"), nomePagador (string).
+  //     Se algum campo nêo estiver legível, use null.`,
   // });
   // return JSON.parse(resposta);
 
@@ -55,7 +55,7 @@ const TOLERANCIA_TEMPO_MS = 48 * 60 * 60 * 1000; // 48h — ajuste à sua janela
 async function buscarRecebidosEmAberto(): Promise<RecebidoEmAberto[]> {
   // Troque pela sua query real — é o conjunto de pagamentos que o
   // gmail-payment-watcher.ts JÁ confirmou ter recebido (email real do Nubank),
-  // mas que ainda não foram vinculados a nenhuma cobrança/pedido.
+  // mas que ainda nêo foram vinculados a nenhuma cobrança/pedido.
   // return db.recebidosEmAberto.findMany({ where: { vinculadoA: null } });
   return [];
 }
@@ -71,7 +71,7 @@ export type ResultadoValidacao =
 /**
  * Valida um comprovante enviado pela pessoa contra o que JÁ foi recebido de
  * verdade. Prioriza o `endToEndId` (match exato, sem ambiguidade) e só cai pra
- * valor+data (mesma tolerância do fluxo principal) se o OCR não conseguiu ler o
+ * valor+data (mesma tolerância do fluxo principal) se o OCR nêo conseguiu ler o
  * endToEndId — o que é comum em fotos de celular de baixa qualidade.
  */
 export async function validarComprovante(imagem: Buffer): Promise<ResultadoValidacao> {
@@ -101,8 +101,8 @@ export async function validarComprovante(imagem: Buffer): Promise<ResultadoValid
  *
  * const resultado = await validarComprovante(imagemBuffer);
  * if (!resultado.ok) {
- *   // NÃO libera. Log pra revisão humana — pode ser fraude, pode ser só um PIX
- *   // que ainda não chegou no watcher (delay de polling).
+ *   // NêO libera. Log pra revisêo humana — pode ser fraude, pode ser só um PIX
+ *   // que ainda nêo chegou no watcher (delay de polling).
  *   return responderErro(resultado.motivo);
  * }
  * await marcarRecebidoComoUtilizado(resultado.recebido.id, cobrancaId);

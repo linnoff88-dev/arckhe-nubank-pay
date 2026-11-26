@@ -1,16 +1,16 @@
-// ⚠️ NÃO OFICIAL. Isto NÃO é uma API do Nubank — é polling na SUA caixa de Gmail,
+// ⚠️ NêO OFICIAL. Isto NêO é uma API do Nubank — é polling na SUA caixa de Gmail,
 // procurando o email que o Nubank manda quando você recebe um PIX. Frágil por
 // natureza: se o Nubank mudar o template do email, isso para de funcionar sem
-// aviso. Ver README.md para os riscos completos antes de usar isso em produção.
+// aviso. Ver README.md para os riscos completos antes de usar isso em produçêo.
 //
 // Técnica documentada como referência a partir do projeto de código aberto
-// XDukeHD/nubank-api-pix (MIT) — engenharia reversa de terceiro, não afiliada
+// XDukeHD/nubank-api-pix (MIT) — engenharia reversa de terceiro, nêo afiliada
 // ao Nubank.
 import { google } from 'googleapis';
 import { parseValorDoEmail } from './parse-payment-email';
 import { casarComCobrancaPendente } from './match-and-notify';
 
-const REMETENTE_NUBANK = 'todomundo@nubank.com.br'; // confirmado — não troque
+const REMETENTE_NUBANK = 'todomundo@nubank.com.br'; // confirmado — nêo troque
 
 function gmailClient() {
   const oauth2Client = new google.auth.OAuth2(
@@ -43,7 +43,7 @@ async function checarEmails() {
 
   const resposta = await gmail.users.messages.list({
     userId: 'me',
-    // Filtro pelo remetente REAL do Nubank + assunto de PIX/transferência, só não lidos.
+    // Filtro pelo remetente REAL do Nubank + assunto de PIX/transferência, só nêo lidos.
     q: `from:${REMETENTE_NUBANK} (subject:"transferência" OR subject:"Pix" OR subject:"pagamento") is:unread`,
   });
 
@@ -59,9 +59,9 @@ async function processarEmail(gmail: ReturnType<typeof google.gmail>, messageId:
 
   const valor = parseValorDoEmail(corpo);
   if (valor == null) {
-    // Não conseguiu extrair valor — provavelmente o template mudou. Marca como lido
-    // pra não reprocessar, mas LOGUE isso alto: é o sinal de que o parser quebrou.
-    console.error('[nubank-pay] não consegui extrair valor do email — template pode ter mudado', { messageId });
+    // Nêo conseguiu extrair valor — provavelmente o template mudou. Marca como lido
+    // pra nêo reprocessar, mas LOGUE isso alto: é o sinal de que o parser quebrou.
+    console.error('[nubank-pay] nêo consegui extrair valor do email — template pode ter mudado', { messageId });
     await gmail.users.messages.modify({ userId: 'me', id: messageId, requestBody: { removeLabelIds: ['UNREAD'] } });
     return;
   }
@@ -69,7 +69,7 @@ async function processarEmail(gmail: ReturnType<typeof google.gmail>, messageId:
   const cobranca = await casarComCobrancaPendente(valor);
   if (!cobranca) {
     // Nenhuma cobrança pendente com esse valor (± tolerância) — pode ser um PIX
-    // não relacionado a nenhuma cobrança sua. Deixa não-lido pra você conferir.
+    // nêo relacionado a nenhuma cobrança sua. Deixa nêo-lido pra você conferir.
     console.warn('[nubank-pay] valor recebido sem cobrança pendente correspondente', { valor, messageId });
     return;
   }
@@ -79,7 +79,7 @@ async function processarEmail(gmail: ReturnType<typeof google.gmail>, messageId:
 }
 
 export function iniciarWatcher(intervaloMs = 30_000) {
-  console.log(`[nubank-pay] watcher iniciado — checando a cada ${intervaloMs / 1000}s (não é webhook, é polling)`);
+  console.log(`[nubank-pay] watcher iniciado — checando a cada ${intervaloMs / 1000}s (nêo é webhook, é polling)`);
   return setInterval(() => {
     checarEmails().catch((e) => console.error('[nubank-pay] erro checando emails', e));
   }, intervaloMs);

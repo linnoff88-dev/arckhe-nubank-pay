@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nubank-pay — o Nubank não tem API de pagamento. Isto é o que existe de verdade.</title>
-<meta name="description" content="Análise honesta: o Nubank não publica API/webhook oficial de PIX. Guia do que É público (BR Code, padrão do Banco Central) vs. o que é workaround de comunidade (ler email de confirmação, fallback com comprovante + OCR).">
+<title>nubank-pay — o Nubank nêo tem API de pagamento. Isto é o que existe de verdade.</title>
+<meta name="description" content="Análise honesta: o Nubank nêo publica API/webhook oficial de PIX. Guia do que É público (BR Code, padrêo do Banco Central) vs. o que é workaround de comunidade (ler email de confirmaçêo, fallback com comprovante + OCR).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -110,29 +110,29 @@
   <div class="glow"></div>
   <div class="wrap">
     <div>
-      <span class="chip">Análise técnica · não afiliado ao Nubank</span>
-      <h1>O Nubank não tem API de pagamento. Isto é o que <span class="amb">existe de verdade</span>.</h1>
-      <p class="lead">Pesquisei a documentação, o fórum oficial e a comunidade antes de escrever
-      qualquer linha. Aqui separo o que é padrão público (BR Code do Banco Central) do que é
-      engenharia reversa de terceiros (ler o email de confirmação) — com os riscos reais de cada um.</p>
+      <span class="chip">Análise técnica · nêo afiliado ao Nubank</span>
+      <h1>O Nubank nêo tem API de pagamento. Isto é o que <span class="amb">existe de verdade</span>.</h1>
+      <p class="lead">Pesquisei a documentaçêo, o fórum oficial e a comunidade antes de escrever
+      qualquer linha. Aqui separo o que é padrêo público (BR Code do Banco Central) do que é
+      engenharia reversa de terceiros (ler o email de confirmaçêo) — com os riscos reais de cada um.</p>
       <div class="cta">
         <a class="btn" href="#guia">Ver o guia</a>
         <a class="btn ghost" href="https://github.com/inematds/nubank-pay" target="_blank" rel="noopener">Ver no GitHub</a>
       </div>
     </div>
-    <figure><img src="assets/hero.png" alt="Ilustração sobre PIX Nubank sem API oficial, com workaround de email e fallback de comprovante"></figure>
+    <figure><img src="assets/hero.png" alt="Ilustraçêo sobre PIX Nubank sem API oficial, com workaround de email e fallback de comprovante"></figure>
   </div>
 </header>
 
 <section id="oque"><div class="wrap">
   <span class="chip">O que é</span>
   <h2>Nenhuma mágica — só honestidade técnica</h2>
-  <p class="sub">Não é uma lib nem uma API. É a análise + o código de exemplo de cada peça do
+  <p class="sub">Nêo é uma lib nem uma API. É a análise + o código de exemplo de cada peça do
   quebra-cabeça de "receber PIX no Nubank pessoa física e saber quando foi pago".</p>
   <div class="grid g3">
-    <div class="card"><h3>🧾 BR Code (oficial)</h3><p>Gerar o código PIX copia-e-cola/QR é padrão público do Banco Central. Funciona com qualquer banco, offline, sem depender de nada do Nubank.</p></div>
-    <div class="card"><h3>📧 Leitura de email (workaround)</h3><p>Saber quando um PIX específico caiu não é oficial — é ler, via Gmail API, o email real que o Nubank manda (<code>todomundo@nubank.com.br</code>).</p></div>
-    <div class="card"><h3>🧠 Fallback com comprovante</h3><p>Pra quando o automático falha: a pessoa manda o comprovante, OCR/visão extrai os dados, e você só libera se casar com o que já foi recebido de verdade.</p></div>
+    <div class="card"><h3>🧾 BR Code (oficial)</h3><p>Gerar o código PIX copia-e-cola/QR é padrêo público do Banco Central. Funciona com qualquer banco, offline, sem depender de nada do Nubank.</p></div>
+    <div class="card"><h3>📧 Leitura de email (workaround)</h3><p>Saber quando um PIX específico caiu nêo é oficial — é ler, via Gmail API, o email real que o Nubank manda (<code>todomundo@nubank.com.br</code>).</p></div>
+    <div class="card"><h3>🧠 Fallback com comprovante</h3><p>Pra quando o automático falha: a pessoa manda o comprovante, OCR/visêo extrai os dados, e você só libera se casar com o que já foi recebido de verdade.</p></div>
   </div>
 </div></section>
 
@@ -147,10 +147,10 @@
     <span>Casa por valor</span><span class="arr">→</span>
     <span>Libera acesso</span>
   </div>
-  <p class="sub" style="margin-top:28px">Se isso falhar (parser não casou, delay, valor arredondado diferente):</p>
+  <p class="sub" style="margin-top:28px">Se isso falhar (parser nêo casou, delay, valor arredondado diferente):</p>
   <div class="flow">
     <span>Pessoa manda comprovante</span><span class="arr">→</span>
-    <span>OCR/visão extrai dados</span><span class="arr">→</span>
+    <span>OCR/visêo extrai dados</span><span class="arr">→</span>
     <span>Cruza com o que já entrou</span><span class="arr">→</span>
     <span>Só libera se bater</span>
   </div>
@@ -163,14 +163,14 @@
 
   <div class="step"><div class="b">1</div><div>
     <h3>Gere um BR Code válido</h3>
-    <p>Offline, sem depender de nenhum banco — padrão EMV/BR Code do Banco Central, com CRC16.</p>
+    <p>Offline, sem depender de nenhum banco — padrêo EMV/BR Code do Banco Central, com CRC16.</p>
 <pre><span class="k">import { gerarPixBrCode } from</span> <span class="s">'./examples/pix-brcode'</span>
 <span class="k">const codigo = gerarPixBrCode({ chave, nomeRecebedor, cidadeRecebedor, valor: 42.07 })</span></pre>
   </div></div>
 
   <div class="step"><div class="b">2</div><div>
     <h3>Configure a Gmail API</h3>
-    <p>OAuth2 (não senha) na caixa que recebe os avisos do Nubank. Escopo <code>gmail.modify</code>.</p>
+    <p>OAuth2 (nêo senha) na caixa que recebe os avisos do Nubank. Escopo <code>gmail.modify</code>.</p>
 <pre><span class="c"># Google Cloud Console → habilitar Gmail API → credenciais OAuth2</span>
 GMAIL_CLIENT_ID=
 GMAIL_CLIENT_SECRET=
@@ -197,22 +197,22 @@ GMAIL_REFRESH_TOKEN=</pre>
   <span class="chip">Riscos</span>
   <h2>Leia antes de usar em qualquer coisa séria</h2>
   <div class="warn">
-    <strong>Isto não é uma API oficial.</strong> É engenharia reversa de terceiros sobre um email
-    de notificação — pode quebrar a qualquer mudança de template, sem aviso. Para negócio de
-    verdade, use um gateway com webhook oficial (PIX, cartão parcelado, estorno, nota fiscal):
-    ver o repo irmão <a href="https://github.com/inematds/saas-pay" target="_blank" rel="noopener">saas-pay</a>.
+    <strong>Isto nêo é uma API oficial.</strong> É engenharia reversa de terceiros sobre um email
+    de notificaçêo — pode quebrar a qualquer mudança de template, sem aviso. Para negócio de
+    verdade, use um gateway com webhook oficial (PIX, cartêo parcelado, estorno, nota fiscal):
+    ver o repo irmêo <a href="https://github.com/inematds/saas-pay" target="_blank" rel="noopener">saas-pay</a>.
   </div>
   <div class="grid g3">
     <div class="card"><h3>⚖️ Casamento por valor</h3><p>Sem txid dinâmico, dois pagamentos com valor parecido no mesmo minuto podem colidir.</p></div>
-    <div class="card"><h3>🏦 Risco de ToS</h3><p>Conta pessoa física recebendo de forma recorrente/comercial é o padrão que bancos monitoram para exigir conta PJ.</p></div>
-    <div class="card"><h3>🖼️ Comprovante é forjável</h3><p>A imagem sozinha não prova nada — só vale quando cruzada contra o que realmente entrou na conta.</p></div>
+    <div class="card"><h3>🏦 Risco de ToS</h3><p>Conta pessoa física recebendo de forma recorrente/comercial é o padrêo que bancos monitoram para exigir conta PJ.</p></div>
+    <div class="card"><h3>🖼️ Comprovante é forjável</h3><p>A imagem sozinha nêo prova nada — só vale quando cruzada contra o que realmente entrou na conta.</p></div>
   </div>
 </div></section>
 
 <footer>
   <div class="wrap">
     <div class="pill">TypeScript</div><div class="pill">Gmail API</div><div class="pill">BR Code / BACEN</div>
-    <p style="margin-top:18px">nubank-pay · análise não afiliada ao Nubank ·
+    <p style="margin-top:18px">nubank-pay · análise nêo afiliada ao Nubank ·
       <a href="https://github.com/inematds/nubank-pay">github.com/inematds/nubank-pay</a> ·
       <a href="https://inema.club">INEMA.CLUB</a></p>
   </div>

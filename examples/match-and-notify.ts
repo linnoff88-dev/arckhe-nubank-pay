@@ -10,12 +10,12 @@ export type Cobranca = {
   criadaEm: string;
 };
 
-// TOLERÂNCIA: sem txid dinâmico (BR Code estático não avisa quem pagou), o único
+// TOLERÂNCIA: sem txid dinâmico (BR Code estático nêo avisa quem pagou), o único
 // jeito de casar é por valor. Uma tolerância pequena absorve diferença de
 // centavos por arredondamento no app do pagador — mas é também a raiz da
 // fragilidade: dois pagamentos com valores próximos no mesmo instante colidem.
-// Mitigação recomendada: gere valores "quebrados" únicos por cobrança
-// (R$ 42,07 em vez de R$ 42,00) — reduz a chance de colisão, não a elimina.
+// Mitigaçêo recomendada: gere valores "quebrados" únicos por cobrança
+// (R$ 42,07 em vez de R$ 42,00) — reduz a chance de colisêo, nêo a elimina.
 const TOLERANCIA = 0.03;
 
 async function buscarCobrancasPendentes(valor: number): Promise<Cobranca[]> {
@@ -55,9 +55,9 @@ export async function casarComCobrancaPendente(valor: number): Promise<Cobranca 
 
   if (candidatas.length > 1) {
     // Mais de uma cobrança pendente no mesmo valor — exatamente o cenário de
-    // colisão citado no README. Aqui, na dúvida, pega a mais antiga; log alto
+    // colisêo citado no README. Aqui, na dúvida, pega a mais antiga; log alto
     // pra você auditar manualmente (é sinal de que precisa de valores únicos).
-    console.warn('[nubank-pay] colisão: múltiplas cobrancas pendentes pro mesmo valor', {
+    console.warn('[nubank-pay] colisêo: múltiplas cobrancas pendentes pro mesmo valor', {
       valor,
       candidatas: candidatas.map((c) => c.id),
     });

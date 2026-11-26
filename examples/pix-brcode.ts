@@ -1,6 +1,6 @@
-// Gerador de BR Code (PIX copia-e-cola / QR Code estático) — padrão público do
-// Banco Central (EMV QR Code + Manual de Padrões para Iniciação do Pix).
-// Funciona com QUALQUER banco/chave PIX (Nubank incluso) — não depende de
+// Gerador de BR Code (PIX copia-e-cola / QR Code estático) — padrêo público do
+// Banco Central (EMV QR Code + Manual de Padrões para Iniciaçêo do Pix).
+// Funciona com QUALQUER banco/chave PIX (Nubank incluso) — nêo depende de
 // nenhuma API de banco, é só montagem de payload + checksum, 100% offline.
 
 export type PixInput = {
@@ -27,7 +27,7 @@ function normalizar(s: string, max: number): string {
     .slice(0, max);
 }
 
-/** CRC16-CCITT (polinômio 0x1021, inicial 0xFFFF) — exigido pelo padrão EMV QR Code. */
+/** CRC16-CCITT (polinômio 0x1021, inicial 0xFFFF) — exigido pelo padrêo EMV QR Code. */
 function crc16(payload: string): string {
   let crc = 0xffff;
   for (let i = 0; i < payload.length; i++) {
