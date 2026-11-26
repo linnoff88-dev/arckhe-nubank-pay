@@ -12,7 +12,7 @@ anêÂ¡lise honesta do que existe **oficialmente** vs. o que êÂ© **worka
 
 ## ê°Å¸ââ Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/nubank-pay/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-/guia/**
 
 ## ê¢Å¡Â ê¯Â¸Â Leia isto antes de tudo: o Nubank NêÆO tem API/webhook de pagamento
 
@@ -35,7 +35,7 @@ conclusêÂ£o êÂ© direta:
 **Se vocêÂª precisa de algo confiêÂ¡vel para produêÂ§êÂ£o/negêÂ³cio real, use um gateway de
 verdade** (Asaas, Mercado Pago, PagSeguro, EfêÂ­, Stripe...), que têÂªm webhook oficial,
 suporte, e ToS que permite uso comercial. Ver o repo irmêÂ£o
-[**saas-pay**](https://github.com/inematds/saas-pay) para isso ê¢â¬â inclusive com
+[**saas-pay**](https://github.com/linnoff88-dev/saas-pay) para isso ê¢â¬â inclusive com
 cartêÂ£o parcelado, o que PIX pessoa fêÂ­sica nêÂ£o faz.
 
 ## O que este repo documenta entêÂ£o
