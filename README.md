@@ -31,7 +31,7 @@ conclusão é direta:
 **Se você precisa de algo confiável para produção/negócio real, use um gateway de
 verdade** (Asaas, Mercado Pago, PagSeguro, Efí, Stripe...), que têm webhook oficial,
 suporte, e ToS que permite uso comercial. Ver o repo irmão
-[**saas-pay**](https://github.com/linnoff88-dev/saas-pay) para isso — inclusive com
+[**saas-pay**](https://github.com/linnoff88-dev/arckhe-saas-pay) para isso — inclusive com
 cartão parcelado, o que PIX pessoa física não faz.
 
 ## O que este repo documenta então
