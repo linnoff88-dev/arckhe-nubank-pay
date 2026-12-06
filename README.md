@@ -1,4 +1,4 @@
-[![arckhe-nubank-pay — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-nubank-pay/)
+[![arckhe-nubank-pay — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-nubank-pay/guia/)
 
 # nubank-pay
 
